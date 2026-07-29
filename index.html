@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>XV de Uma</title>
+  
+  <!-- Tipografía Josefin Slab desde Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Josefin+Slab:wght@600&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+  <div class="tarjeta-wrapper">
+    <!-- Imagen de fondo que ocupa el 100% del ancho de la pantalla -->
+    <img src="fondo.jpg" alt="Invitación XV Uma" class="imagen-fondo">
+
+    <!-- 1. Números del Contador (En bloque marrón "FALTAN") -->
+    <div id="contador" class="superpuesto cuenta-regresiva">
+      00d 00h 00m 00s
+    </div>
+
+    <!-- 2. Botón CÓMO LLEGAR (En bloque marrón de Ubicación) -->
+    <a href="https://maps.app.goo.gl/9dBSonbAi872VLEJ8" target="_blank" class="superpuesto boton-estilo boton-llegar">
+      CÓMO LLEGAR
+    </a>
+    <!-- Botón CONFIRMAR ASISTENCIA -->
+    <a href="https://api.whatsapp.com/send?phone=5492364704671&text=%C2%A1Hola!%20Confirmo%20mi%20asistencia%20al%20cumple%20de%20Uma%20%F0%9F%8E%89" target="_blank" class="superpuesto boton-estilo boton-confirmar">
+    CONFIRMAR ASISTENCIA
+    </a>
+  </div>
+
+  <script>
+    // Fecha objetivo del cumpleaños (03 de Agosto)
+    const fechaEvento = new Date("2026-08-03T18:00:00").getTime();
+
+    const timer = setInterval(() => {
+      const ahora = new Date().getTime();
+      const diferencia = fechaEvento - ahora;
+
+      if (diferencia < 0) {
+        clearInterval(timer);
+        document.getElementById("contador").innerHTML = "¡HOY ES EL DÍA!";
+        return;
+      }
+
+      const dias = Math.floor(diferencia / (1000 * 60 * 60 * 24));
+      const horas = Math.floor((diferencia % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutos = Math.floor((diferencia % (1000 * 60 * 60)) / (1000 * 60));
+      const segundos = Math.floor((diferencia % (1000 * 60)) / 1000);
+
+      document.getElementById("contador").innerHTML = 
+        `${dias}d ${horas}h ${minutos}m ${segundos}s`;
+    }, 1000);
+  </script>
+</body>
+</html>

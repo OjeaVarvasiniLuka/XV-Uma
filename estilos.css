@@ -1,0 +1,84 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  overflow-x: hidden;
+  background-color: #3b2c25;
+  font-family: 'Josefin Slab', serif;
+}
+
+.tarjeta-wrapper {
+  position: relative;
+  width: 100vw;
+}
+
+.imagen-fondo {
+  width: 100vw;
+  height: auto;
+  display: block;
+}
+
+.superpuesto {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* --- 1. CUENTA REGRESIVA DINÁMICA --- */
+.cuenta-regresiva {
+  top: 21.5%; /* Posición vertical */
+  left: 50%;  /* Posición horizontal */
+  
+  /* FUENTE DINÁMICA: 
+     - Mínimo: 24px en teléfonos muy pequeños
+     - Escala: 7.5vw (7.5% del ancho de pantalla)
+     - Máximo: 42px en pantallas más anchas
+  */
+  font-size: clamp(24px, 7.5vw, 42px);
+  
+  font-weight: 600;
+  color: #ffe4d8;
+  letter-spacing: 1px;
+}
+
+/* --- BOTONES MÁS GRANDES Y TEXTO PERFECTAMENTE CENTRADO --- */
+.boton-estilo {
+  width: 85%;
+  max-width: 380px;
+  padding: 16px 20px;
+  font-size: 24px;
+  font-weight: 600;
+  font-family: 'Josefin Slab', serif;
+  text-decoration: none;
+  border-radius: 0px;    /* Rectangular sin redondeo */
+  background: transparent;
+  letter-spacing: 1.5px;
+  
+  /* --- LÓGICA DE CENTRADO EXACTO --- */
+  display: flex;                   /* Usa Flexbox */
+  justify-content: center;         /* Centra el texto en horizontal */
+  align-items: center;             /* Centra el texto en vertical */
+  text-align: center;
+  line-height: 1;                  /* Evita desplazamientos verticales por altura de línea */
+}
+
+/* 1. Botón CÓMO LLEGAR */
+.boton-llegar {
+  top: 58.5%; /* UBICACIÓN VERTICAL */
+  left: 50%;  /* <- EDITÁ ESTA LÍNEA PARA LA UBICACIÓN HORIZONTAL */
+  color: #ffe4d8;
+  border: 2px solid #ffe4d8;
+}
+
+/* 2. Botón CONFIRMAR ASISTENCIA */
+.boton-confirmar {
+  top: 96.5%; /* UBICACIÓN VERTICAL */
+  left: 50%;  /* <- EDITÁ ESTA LÍNEA PARA LA UBICACIÓN HORIZONTAL */
+  color: #ffe4d8;
+  border: 2px solid #ffe4d8;
+}
